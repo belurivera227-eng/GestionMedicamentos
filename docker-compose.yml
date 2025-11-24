@@ -1,0 +1,29 @@
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    environment:
+      SA_PASSWORD: "Your_password123"  # Cambia esta contraseña según sea necesario
+      ACCEPT_EULA: "Y"
+    ports:
+      - "1433:1433"
+    networks:
+      - backend
+
+  gestion-medicamentos-service:
+    build:
+      context: .
+    container_name: gestionmedicamentossvc
+    ports:
+      - "8001:8080"
+    depends_on:
+      - db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Server=db;Database=GestionMedicamentosDB;User=sa;Password=Your_password123;Encrypt=False;TrustServerCertificate=True;
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge

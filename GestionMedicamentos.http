@@ -1,0 +1,6 @@
+@GestionMedicamentos_HostAddress = http://localhost:5276
+
+GET {{GestionMedicamentos_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
